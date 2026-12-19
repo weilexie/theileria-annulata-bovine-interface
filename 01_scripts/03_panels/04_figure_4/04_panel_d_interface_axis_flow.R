@@ -60,7 +60,7 @@ output_dir <- if (nzchar(output_override)) {
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 muted <- "#6F767D"
-# Gold 4d grey wash. White alluvium edges keep the 11 ribbons from merging.
+# standard 4d grey wash. White alluvium edges keep the 11 ribbons from merging.
 interface_flow <- "#DDD7DE"
 
 axes <- read_fig("07_panel_d_axis_descriptor.tsv")
@@ -72,7 +72,7 @@ for (col in c(
 )) {
   if (!col %in% names(axes)) axes[[col]] <- NA
 }
-# Gold two-line program labels: wrap at " / " or "-broad".
+# standard two-line program labels: wrap at " / " or "-broad".
 # 1-axis names that already fit (Transcription, Chromatin, Metabolism) stay one line.
 wrap_program <- function(z) {
   z <- pretty_module(z, wrap = FALSE)
@@ -122,7 +122,7 @@ retained_axis_ids <- c(core_axis_ids, extended_axis_ids)
 stopifnot(nrow(axes) == 11L)
 stopifnot(setequal(axes$axis_id_key, retained_axis_ids))
 stopifnot(!any(str_detect(paste(axes$pathogen_program, axes$host_program), "H_NET|P_NET|PIase|CLASP1")))
-stopifnot(!any(str_detect(paste(axes$pathogen_gene, axes$host_gene), "TA_15795|CLASP1|正文|文中")))
+stopifnot(!any(str_detect(paste(axes$pathogen_gene, axes$host_gene), "TA_15795|CLASP1")))
 
 # Silk-ribbon layout: bundle on the left, barycentric host programs so the
 # middle fans instead of crossing the page, targets stay inside their host

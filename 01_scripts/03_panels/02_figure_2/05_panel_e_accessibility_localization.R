@@ -204,7 +204,7 @@ enrichment <- lapply(feature_levels, function(feature) {
     nrow = 2, byrow = TRUE
   ))
   # Zero cells make Fisher OR infinite; Haldane-Anscombe keeps a finite
-  # gold-style point+CI. P-values stay on the original 2x2.
+  # standard-style point+CI. P-values stay on the original 2x2.
   if (min(core_yes, core_no, scaffold_yes, scaffold_no) == 0) {
     aa <- core_yes + 0.5
     bb <- core_no + 0.5

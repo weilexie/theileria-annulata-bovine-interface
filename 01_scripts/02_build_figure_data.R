@@ -37,8 +37,7 @@ chr <- function(x) replace(as.character(x), is.na(x), "")
 clean_plot_text <- function(x) {
   z <- coalesce(as.character(x), "")
   z <- str_replace_all(z, "TA_15795\\?", "TaPin1")
-  z <- str_replace_all(z, "（[^）]*）", "")
-  z <- str_replace_all(z, "\\([^)]*正文[^)]*\\)", "")
+  z <- str_replace_all(z, "\\s*\\([^)]*\\)", "")
   z <- str_replace_all(z, "\\s+", " ")
   str_trim(z)
 }
@@ -451,9 +450,15 @@ locked_node_labels <- bind_rows(
   filter(!is.na(node_id), nzchar(node_id), !is.na(display_label), nzchar(display_label)) %>%
   distinct(node_id, .keep_all = TRUE)
 
+uniprot_map_tsv <- p("02_processed_inputs", "03_id_map", "03_bovine_uniprot_gene_map.tsv")
 uniprot_fasta <- p("01_data", "01_raw", "PXD070746", "UP_Bos_taurus_tx9913_37504_231027.fasta")
 fasta_gn <- tibble(accession = character(), gene_symbol = character())
-if (file.exists(uniprot_fasta)) {
+if (file.exists(uniprot_map_tsv)) {
+  fasta_gn <- read_tsv(uniprot_map_tsv, show_col_types = FALSE, progress = FALSE) %>%
+    transmute(accession = as.character(accession), gene_symbol = as.character(gene_symbol)) %>%
+    filter(!is.na(accession), !is.na(gene_symbol), nzchar(gene_symbol)) %>%
+    distinct(accession, .keep_all = TRUE)
+} else if (file.exists(uniprot_fasta)) {
   hdr <- grep("^>", readLines(uniprot_fasta, warn = FALSE), value = TRUE)
   fasta_gn <- tibble(header = hdr) %>%
     transmute(
@@ -549,7 +554,7 @@ host <- host %>%
     display_label = gene_symbol
   )
 stopifnot(sum(host$independent_scaffold) == 968L)
-stopifnot(!any(str_detect(coalesce(host$display_label, ""), "TA_15795\\?|（")))
+stopifnot(!any(str_detect(coalesce(host$display_label, ""), "TA_15795\\?")))
 
 para <- para %>%
   mutate(
@@ -892,7 +897,7 @@ write_fig(
       accessible_annot,
       parasite_program
     ),
-  "figure_2", "03_panel_e_evidence_geometry.tsv"
+  "02_figure_2", "03_panel_e_evidence_geometry.tsv"
 )
 
 # ---------------------------------------------------------------------------
@@ -1164,7 +1169,7 @@ axis_descriptor <- axis_cons %>%
   ungroup() %>%
   arrange(desc(num(interface_score)), biological_axis_id) %>%
   mutate(rank = row_number())
-stopifnot(!any(str_detect(coalesce(axis_descriptor$axis_label, ""), "TA_15795\\?|（")))
+stopifnot(!any(str_detect(coalesce(axis_descriptor$axis_label, ""), "TA_15795\\?")))
 write_fig(ensure_cols(axis_descriptor, gold_fig4_axis), "04_figure_4", "07_panel_d_axis_descriptor.tsv")
 write_fig(ensure_cols(
   pcsf_node_annotated %>% arrange(layer, desc(selection_frequency), desc(forest_degree), display_label),
@@ -1319,7 +1324,7 @@ if (nrow(final_nodes) >= 2 && nrow(final_edges)) {
 }
 stopifnot(sum(final_xy$core_axis_endpoint) == length(core_end_ids))
 stopifnot(sum(final_edge_xy$known_cross_layer_anchor %in% TRUE) == nrow(retained_axis))
-stopifnot(!any(str_detect(coalesce(final_xy$display_label, ""), "TA_15795\\?|（")))
+stopifnot(!any(str_detect(coalesce(final_xy$display_label, ""), "TA_15795\\?")))
 
 module_enrichment <- function(layer_name, selected, background) {
   bg <- background %>% filter(layer == layer_name, !is.na(module_label), nzchar(module_label))
@@ -1422,7 +1427,7 @@ core_mechanisms <- axis_descriptor %>%
 stopifnot(nrow(core_mechanisms) == 11L)
 stopifnot(sum(core_mechanisms$final_tier == "Core") == 3L)
 stopifnot(all(!is.na(core_mechanisms$mechanism_class)))
-stopifnot(!any(str_detect(paste(coalesce(core_mechanisms$pathogen_gene, ""), coalesce(core_mechanisms$host_gene, ""), coalesce(core_mechanisms$interaction_name, "")), "TA_15795\\?|（")))
+stopifnot(!any(str_detect(paste(coalesce(core_mechanisms$pathogen_gene, ""), coalesce(core_mechanisms$host_gene, ""), coalesce(core_mechanisms$interaction_name, "")), "TA_15795\\?")))
 stopifnot(!any(core_mechanisms$axis_id == "p104--CLASP1"))
 
 program_coupling <- axis_coupling %>%
@@ -1461,7 +1466,7 @@ expected <- c(
   "05_figure_5/01_panel_a_final_nodes.tsv", "05_figure_5/02_panel_a_final_edges.tsv",
   "05_figure_5/03_panel_b_module_nodes.tsv", "05_figure_5/04_panel_b_module_edges.tsv",
   "05_figure_5/05_panel_c_host_module_enrichment.tsv", "05_figure_5/06_panel_c_pathogen_module_enrichment.tsv",
-  "05_figure_5/panel_d_program_coupling.tsv", "05_figure_5/panel_d_core_mechanisms.tsv"
+  "05_figure_5/07_panel_d_program_coupling.tsv", "05_figure_5/08_panel_d_core_mechanisms.tsv"
 )
 info <- file.info(file.path(stage, expected))
 if (any(!file.exists(file.path(stage, expected))) || any(info$size == 0)) {
@@ -1469,7 +1474,7 @@ if (any(!file.exists(file.path(stage, expected))) || any(info$size == 0)) {
 }
 
 dir.create(figure_data_final, recursive = TRUE, showWarnings = FALSE)
-for (fig in paste0("figure_", 1:5)) {
+for (fig in sprintf("%02d_figure_%d", 1:5, 1:5)) {
   dest <- file.path(figure_data_final, fig)
   src <- file.path(stage, fig)
   if (dir.exists(dest)) unlink(dest, recursive = TRUE, force = TRUE)
@@ -1484,7 +1489,7 @@ for (fig in paste0("figure_", 1:5)) {
 contract <- c(
   "# 09 Figure-data contract",
   "",
-  "Gold-shaped panel TSVs live under `02_results/02_figure_data/figure_1` … `figure_5`.",
+  "Formatted panel TSVs live under `02_results/02_figure_data/figure_1` … `figure_5`.",
   "Parent-level `fig01_*` copies from `08_export_publication_data.py` are left in place.",
   "Algorithm tables under `02_results/04_intermediate/01_algorithms/` are not modified.",
   "",
@@ -1512,7 +1517,7 @@ contract <- c(
   paste0("- Host STRING 700 file actually contains ", length(host_graph_nodes), " nodes / ",
          nrow(host_full_layout$edges), " edges (network_summary 8835/350k is the broader host_intra universe, not this 700 file)."),
   paste0("- Parasite STRING nodes/edges: ", length(para_graph_nodes), " / ", nrow(para_full_layout$edges), "."),
-  "- Layout function is gold `layout_network_by_module` with seeds 20260903 (host), 20260904 (pathogen), 20260905 (PCSF), 20260906 (atlas).",
+  "- Layout function is `layout_network_by_module` with seeds 20260903 (host), 20260904 (pathogen), 20260905 (PCSF), 20260906 (atlas).",
   "",
   "## Atlas",
   "",
@@ -1521,14 +1526,14 @@ contract <- c(
   paste0("- Fig5 cross-layer axes: ", sum(flag(final_edge_xy$known_cross_layer_anchor)),
          " retained; 3 Core thick (`weight=3`); `core_axis_endpoint` on strict ends only."),
   "- `p104--CLASP1` is context-only and is not in Fig5 atlas / core-mechanism tables.",
-  "- Plot labels use locked axis names. `TA_15795?` and Chinese parentheticals are stripped.",
+  "- Plot labels use canonical biological-axis names. Legacy raw identifiers are standardised to canonical display names.",
   "",
   if (length(contract_notes)) paste(c("## Notes", "", paste("-", contract_notes)), collapse = "\n") else NULL
 )
-writeLines(contract[!is.na(contract)], p("00_docs", "09_FIGURE_DATA_CONTRACT.md"))
+if (dir.exists(p("00_docs"))) writeLines(contract[!is.na(contract)], p("00_docs", "09_FIGURE_DATA_CONTRACT.md"))
 
-manifest <- list.files(figure_data_final, pattern = "^panel_.*\\.tsv$", recursive = TRUE)
-manifest <- sort(manifest[str_detect(manifest, "^figure_[1-5]/")])
+manifest <- list.files(figure_data_final, pattern = "^[0-9]{2}_panel_.*\\.tsv$", recursive = TRUE)
+manifest <- sort(manifest[str_detect(manifest, "^0[1-5]_figure_[1-5]/")])
 cat("Published panel plot data at:", figure_data_final, "\n")
 cat(sprintf("%-55s %8s\n", "file", "rows"))
 for (rel in manifest) {

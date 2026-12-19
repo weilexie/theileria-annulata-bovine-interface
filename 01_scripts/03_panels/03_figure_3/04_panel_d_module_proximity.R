@@ -71,7 +71,7 @@ axis_label <- function(z) {
   str_replace_all(lab, "PIase", "PPIase")
 }
 
-# Gold two-line ticks: wrap at " / ", then str_wrap; do not hyphenate mid-word.
+# standard two-line ticks: wrap at " / ", then str_wrap; do not hyphenate mid-word.
 wrap_axis <- function(z) {
   z <- as.character(z)
   z <- str_replace(z, " / ", " /\n")

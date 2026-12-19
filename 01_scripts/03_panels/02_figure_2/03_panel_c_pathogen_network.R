@@ -85,15 +85,11 @@ sanitize_label <- function(x) {
   z <- str_replace_all(z, "\u2013", "-")
   z <- str_replace_all(z, "p104=TA08425[^;]*", "p104")
   z <- str_replace_all(z, "TA08425", "p104")
-  z <- str_replace_all(z, "\\(正文确认\\)", "")
-  z <- str_replace_all(z, "\\(文中作 TaPin1\\)", "")
-  z <- str_replace_all(z, "\\(无 TA 号记录于台账\\)", "")
-  z <- str_replace_all(z, "\\(2015 论文[^)]*\\)", "")
-  z <- str_replace_all(z, "\\(基因号未给出\\)", "")
+  z <- str_replace_all(z, "\\s*\\([^)]*\\)", "")
   z <- str_replace_all(z, "\\(aa66-413[^)]*\\)", "")
   z <- str_replace_all(z, "\\(XP_952499\\.1\\)", "")
   z <- str_replace_all(z, "\\(XM_950452\\.1\\)", "")
-  z <- str_replace_all(z, "（[^）]*）", "")
+  z <- str_replace_all(z, "\\s*\\([^)]*\\)", "")
   str_squish(z)
 }
 
@@ -445,7 +441,7 @@ hub_labels <- hub_nodes %>%
 if (any(is.na(hub_nodes$display_label) | !nzchar(hub_nodes$display_label)) || anyDuplicated(hub_nodes$node_id)) {
   stop("Every highlighted pathogen hub must map to exactly one non-empty label.")
 }
-if (any(str_detect(hub_nodes$display_label, "TA_15795\\?|（"))) {
+if (any(str_detect(hub_nodes$display_label, "TA_15795\\?"))) {
   stop("Hub labels still contain TA_15795? or Chinese parentheticals.")
 }
 

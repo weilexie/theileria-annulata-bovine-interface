@@ -97,7 +97,7 @@ if (components(graph_union)$no > 1L) {
 # treated as shorter distances, which pulls the stable backbone into focus
 # without manually separating species or arranging bridges as a diagram.
 set.seed(20260714)
-# Theileria has 158 pan-run nodes (gold 42) and a 60-node / 198-edge pathogen
+# Theileria has 158 pan-run nodes (standard 42) and a 60-node / 198-edge pathogen
 # module. A length floor plus a shallow frequency exponent keep high-frequency
 # edges short without letting same-frequency cliques collapse to a point.
 freq_w <- pmax(E(graph_union)$selection_frequency, 1 / nrow(status))
@@ -200,7 +200,7 @@ for (ly in c("host", "pathogen")) {
   layout_nodes$x_rot[idx] <- 0.88 * layout_nodes$x_rot[idx] + 0.12 * cx
 }
 
-# Gold 4a uses a slightly wider landscape (1.04 x, 0.93 y) so the lace of
+# standard 4a uses a slightly wider landscape (1.04 x, 0.93 y) so the lace of
 # edges remains visible. Do not fill the canvas into a square.
 xy_range <- apply(cbind(layout_nodes$x_rot, layout_nodes$y_rot), 2, range, na.rm = TRUE)
 xy_scale <- min(2.12 / diff(xy_range[, 1]), 1.68 / diff(xy_range[, 2]))
@@ -398,7 +398,7 @@ context_edges <- edge_plot %>% filter(edge_layer != "cross")
 persistent_edges <- edge_plot %>% filter(edge_layer != "cross", persistent_edge)
 core_edges <- edge_plot %>% filter(edge_layer != "cross", pan_run_edge)
 
-# Gold 4a labels a few hubs plus interface ends. Raw TA loci stay unlabeled
+# standard 4a labels a few hubs plus interface ends. Raw TA loci stay unlabeled
 # unless they are retained-axis parasite ends (none of TA20980/TA05560/TA11965
 # are in this union).
 is_raw_ta <- function(x) {

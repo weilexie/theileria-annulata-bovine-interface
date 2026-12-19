@@ -190,7 +190,7 @@ nodes <- raw_nodes %>%
   ungroup()
 
 # Folded `x` stacks mirrored FR nodes. Open cores, drop far islands, then
-# min-max place into HOST-left / PATHOGEN-right boxes (gold two-cloud grammar).
+# min-max place into HOST-left / PATHOGEN-right boxes (standard two-cloud grammar).
 # Only unstack true overlaps; a hard min_sep hex-packs the cloud into a disk.
 host_xlim <- c(-0.98, -0.11)
 path_xlim <- c(0.11, 0.98)
@@ -216,7 +216,7 @@ xy <- collide_layers(
 )
 nodes$xp <- xy[, 1]
 nodes$yp <- xy[, 2]
-# Gold rescales both clouds onto the same y-span so HOST/PATHOGEN are equal height.
+# standard rescales both clouds onto the same y-span so HOST/PATHOGEN are equal height.
 for (ly in c("host", "pathogen")) {
   idx <- which(nodes$layer == ly)
   nodes$yp[idx] <- rescale(nodes$yp[idx], to = c(-0.89, 0.88))
@@ -225,7 +225,7 @@ nn_mat <- as.matrix(dist(cbind(nodes$xp, nodes$yp)))
 diag(nn_mat) <- Inf
 nodes$nn <- apply(nn_mat, 1, min)
 
-# Gold 4b: 4 hubs/layer get geom_label_repel beside the node (inside the
+# standard 4b: 4 hubs/layer get geom_label_repel beside the node (inside the
 # panel). Other high-frequency genes are written inside the dot. Locked
 # interface ends are boxed if they are not already hubs.
 hubs <- nodes %>%

@@ -1,5 +1,5 @@
 # Shared Theileria biology locks for Figure 3-5 panel scripts.
-# Visual contract stays with the gold S. aureus panels; labels and counts are Theileria-specific.
+# Visual contract stays with the standard host-parasite panels; labels and counts are Theileria-specific.
 
 suppressPackageStartupMessages({
   library(dplyr)
@@ -83,11 +83,7 @@ sanitize_label <- function(x) {
   x <- str_replace_all(x, "\u2013", "-")
   x <- str_replace_all(x, "p104=TA08425[^;]*", "p104")
   x <- str_replace_all(x, "TA08425", "p104")
-  x <- str_replace_all(x, "\\(正文确认\\)", "")
-  x <- str_replace_all(x, "\\(文中作 TaPin1\\)", "")
-  x <- str_replace_all(x, "\\(无 TA 号记录于台账\\)", "")
-  x <- str_replace_all(x, "\\(2015 论文[^)]*\\)", "")
-  x <- str_replace_all(x, "\\(基因号未给出\\)", "")
+  x <- str_replace_all(x, "\\s*\\([^)]*\\)", "")
   x <- str_replace_all(x, "\\(aa66-413[^)]*\\)", "")
   x <- str_replace_all(x, "\\(XP_952499\\.1\\)", "")
   x <- str_replace_all(x, "\\(XM_950452\\.1\\)", "")

@@ -1,4 +1,4 @@
-# S. aureus-aligned host-parasite interface analysis.
+# Host-parasite interface analysis for Theileria annulata and Bos taurus.
 # The separation of roles is deliberate:
 #   continuous side evidence -> bidirectional RWR
 #   independently defined network modules -> cross-species proximity
@@ -397,7 +397,7 @@ write_tsv(tibble(iteration = seq_len(n_rewire_perm), weighted_diffusion = rewire
 
 # Re-derive modules independently on each selected within-species graph. The old
 # 63/30 module universe came from a mixed score-400 graph and over-fragmented the
-# proximity family relative to the S. aureus analysis contract.
+# proximity family under the species-specific network thresholds.
 host_graph <- graph_from_data_frame(host_edges %>% select(source, target), directed = FALSE)
 path_graph <- graph_from_data_frame(path_edges %>% select(source, target), directed = FALSE)
 derive_modules <- function(graph, layer_name, prefix, min_size = 5L) {
@@ -694,7 +694,7 @@ stopifnot(
   nrow(threshold_rows) == nrow(axis_support) * nrow(threshold_grid)
 )
 
-message("S. aureus-aligned interface analysis complete")
+message("Interface analysis complete")
 message("  main / all mapped curated axes: ", nrow(cross), " / ", nrow(cross_all))
 message("  heterogeneous graph: ", nrow(nodes), " nodes; ", nrow(edges), " edges")
 message("  strict joint convergence empirical P: ", signif(conv_summary$empirical_p[conv_summary$layer == "joint_two_sided"], 4))

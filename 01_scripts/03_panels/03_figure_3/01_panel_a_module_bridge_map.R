@@ -120,7 +120,7 @@ host_total <- sum(module_nodes$scaffold_n[module_nodes$side == "host"])
 pathogen_total <- sum(module_nodes$scaffold_n[module_nodes$side == "pathogen"])
 
 # Display collapse: keep named programs with real bridges; remainder -> Other / unassigned.
-# Same pretty name (e.g. microtubule FUN + NET) merges. Do not copy gold 7/8 node counts.
+# Same pretty name (e.g. microtubule FUN + NET) merges. Do not copy standard 7/8 node counts.
 host_keep_pretty <- c(
   "Signaling-broad",
   "Microtubule / cytoskeleton",

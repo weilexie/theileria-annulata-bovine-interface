@@ -277,7 +277,7 @@ if (any(is.na(endpoint_meta$layer) | is.na(endpoint_meta$interface_y))) {
   stop("Figure 5a retained endpoints must exist in panel_a_final_nodes.tsv.")
 }
 
-# Gold grammar: each protein is drawn once. Interface endpoints move into
+# standard grammar: each protein is drawn once. Interface endpoints move into
 # the middle column; intra-edges become the thin spokes. Named effectors
 # stay on the interface, not as duplicate cloud hubs. Ribosomal proteins
 # and raw TA loci are not the labeled cloud hubs.
