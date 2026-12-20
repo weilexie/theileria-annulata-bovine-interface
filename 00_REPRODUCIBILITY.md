@@ -2,9 +2,9 @@
 
 ## Software environment
 
-- **R 4.5.1** (complete session details in `sessionInfo.txt`)
+- **R 4.5.1** (complete package list in `sessionInfo.txt`)
   - Core analysis packages: `igraph` 2.2.2, `Matrix` 1.7.3, `matrixStats` 1.5.0, `PCSF` 0.99.1, `dplyr` 1.2.0, `readr` 2.2.0, `stringr` 1.6.0, `tidyr` 1.3.2, `tibble` 3.3.1.
-  - Panel plotting packages: `ggplot2` 4.0.2, `ggrepel` 0.9.8, `ggalluvial` 0.12.6, `ggforce` 0.5.0, `graphlayouts` 1.2.3, `patchwork` 1.3.2, `cowplot` 1.2.0, `circlize` 0.4.17, `ragg` 1.5.2, `scales` 1.4.0.
+  - Panel plotting and image-handling packages: `ggplot2` 4.0.2, `ggrepel` 0.9.8, `ggalluvial` 0.12.6, `ggforce` 0.5.0, `graphlayouts` 1.2.3, `patchwork` 1.3.2, `cowplot` 1.2.0, `circlize` 0.4.17, `ragg` 1.5.2, `scales` 1.4.0, `grid` 4.5.1, `magick` 2.9.1 (used for manuscript multi-panel composition).
 - **Python 3.14.3** (`requirements.txt`): `pandas` 2.3.3, `numpy` 2.4.3.
 
 ## STRING v12 association graphs
@@ -14,9 +14,9 @@ Retrieved via the STRING v12 REST API (`https://string-db.org/api`; Szklarczyk e
 - *Bos taurus* (taxon 9913), combined score ≥700: retrieved 1 September 2026 (`02_processed_inputs/01_networks/01_host_string_network_700.tsv`).
 - *Theileria annulata* (taxon 5874), combined score ≥400: retrieved 2 September 2026 (`02_processed_inputs/01_networks/02_parasite_string_network_400.tsv`).
 
-## Random seeds and collation
+## Random seeds and locale collation
 
-`01_aligned_interface.R` sets `LC_COLLATE = "C"` so pair-grid ordering is identical across operating systems and locales.
+`01_aligned_interface.R` calls `Sys.setlocale("LC_COLLATE", "C")` at startup so that `tidyr::crossing()` pair-grid ordering is deterministic across operating systems and locales, reproducing all 29/352 supported module pairs identically.
 
 | Step | Seed | Permutations |
 |---|---|---|

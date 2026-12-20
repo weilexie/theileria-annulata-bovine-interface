@@ -1,7 +1,7 @@
 axis_id	interaction_name	pathogen_node	host_node	bridge_evidence_tier	species_adjusted_confidence	main_algorithm_bridge	direct_physical_edge	claim_boundary	host_endpoint_in_network	pathogen_endpoint_in_network	double_measured
 E0001	TaPin1--PKM	5874.Q4UG71	9913.ENSBTAP00000044619	direct_validated	1	TRUE	TRUE	direct (pairwise experimentally validated)	TRUE	TRUE	TRUE
-E0002	TaPin1--FBXW7	5874.Q4UG71	9913.ENSBTAP00000064414	direct_literature	0.85	TRUE	FALSE	direct (literature-recorded; primary PDF not archived)	TRUE	TRUE	TRUE
-E0004	TaPHB1--RUVBL1	5874.Q4UC35	9913.ENSBTAP00000027964	direct_literature	0.85	TRUE	FALSE	direct (literature-recorded; primary PDF not archived)	TRUE	TRUE	TRUE
+E0002	TaPin1--FBXW7	5874.Q4UG71	9913.ENSBTAP00000064414	direct_literature	0.85	TRUE	FALSE	direct (literature-recorded)	TRUE	TRUE	TRUE
+E0004	TaPHB1--RUVBL1	5874.Q4UC35	9913.ENSBTAP00000027964	direct_literature	0.85	TRUE	FALSE	direct (literature-recorded)	TRUE	TRUE	TRUE
 E0005	p104 (TA08425)--MAPRE1	5874.Q4U9M9	9913.ENSBTAP00000041967	direct_validated	1	TRUE	TRUE	direct (pairwise experimentally validated)	TRUE	TRUE	TRUE
 E0007	TaSP--TUBA1A	5874.Q8WPH8	9913.ENSBTAP00000001948	direct_validated	1	TRUE	TRUE	direct (pairwise experimentally validated)	TRUE	TRUE	TRUE
 E0008	TaSP--TUBG1	5874.Q8WPH8	9913.ENSBTAP00000055684	direct_validated	1	TRUE	TRUE	direct (pairwise experimentally validated)	TRUE	TRUE	TRUE

@@ -106,7 +106,7 @@ family_display_map <- c(
   trafficking_signaling = "Trafficking / signaling",
   protease_cullin = "Protease / cullin"
 )
-locked_axes <- tribble(
+canonical_axes <- tribble(
   ~biological_axis_id, ~parasite_label, ~host_label, ~family_display, ~context_only,
   "p104--MAPRE1", "p104", "MAPRE1", "Microtubule docking", FALSE,
   "TaSP--tubulin", "TaSP", "tubulin", "Microtubule docking", FALSE,
@@ -122,21 +122,21 @@ locked_axes <- tribble(
   "TaCP--CRBN", "TaCP", "CRBN", "Protease / cullin", FALSE
 )
 
-gold_fig1_a <- c("study_family", "dataset_n", "effect_rows", "omics_type", "biological_context",
+schema_fig1_a <- c("study_family", "dataset_n", "effect_rows", "omics_type", "biological_context",
                  "integration_role", "analyzable", "side", "primary_family", "omics_group")
-gold_fig1_c <- c("node_id", "study_family", "family_direction", "family_effect",
+schema_fig1_c <- c("node_id", "study_family", "family_direction", "family_effect",
                  "family_standardized_effect", "best_fdr", "gene_label", "plot_order",
                  "module_label", "shadow_high_confidence_member")
-gold_fig1_d <- c("node_id", "gene_label", "plot_order", "module_label", "shadow_high_confidence_member",
+schema_fig1_d <- c("node_id", "gene_label", "plot_order", "module_label", "shadow_high_confidence_member",
                  "support_fraction", "agreement", "agreement_low", "agreement_high", "posterior",
                  "prevalence", "prevalence_low", "prevalence_high", "grid_frequency",
                  "cross_omics_support", "median_standardized_effect")
-gold_fig1_e <- c("module_id", "scaffold_n", "core_n", "module_label", "module_biological_label",
+schema_fig1_e <- c("module_id", "scaffold_n", "core_n", "module_label", "module_biological_label",
                  "module_theme_signature", "module_size", "measured_n", "context_n",
                  "primary_evidence_n", "replicated_primary_n", "support_only_n",
                  "significant_host_n", "median_abs_effect", "top_nodes", "total_strength",
                  "total_seed_weight", "study_family_n")
-gold_fig1_g_nodes <- c(
+schema_fig1_g_nodes <- c(
   "node_id", "gene_symbol", "display_label", "protein_name", "layer", "node_type",
   "degree", "strength", "betweenness", "eigenvector", "module_id", "module_label",
   "module_biological_label", "module_theme_signature", "module_status",
@@ -144,52 +144,52 @@ gold_fig1_g_nodes <- c(
   "module_index", "grid_n", "module_x", "module_y", "within_rank", "within_n",
   "angle", "radius", "x", "y", "hub"
 )
-gold_fig1_g_edges <- c(
+schema_fig1_g_edges <- c(
   "source", "target", "combined_score", "string_source_ids", "string_target_ids",
   "edge_scope", "edge_type", "weight", "confidence", "evidence_source",
   "species_basis", "network_basis", "x_from", "y_from", "x_to", "y_to"
 )
-gold_fig2_a <- c("study_family", "dataset_n", "effect_rows", "omics_type", "biological_context",
+schema_fig2_a <- c("study_family", "dataset_n", "effect_rows", "omics_type", "biological_context",
                  "integration_role", "analyzable", "side", "dataset_n_evidence", "evidence_rows",
                  "voting_family", "omics_group")
-gold_fig2_e <- c("module_id", "scaffold_n", "core_n", "module_label", "module_biological_label",
+schema_fig2_e <- c("module_id", "scaffold_n", "core_n", "module_label", "module_biological_label",
                  "dominant_function_class", "module_function_signature", "module_size",
                  "measured_n", "context_n", "string_mapped_n", "primary_evidence_n",
                  "support_evidence_n", "median_abs_surface_effect", "top_nodes", "total_strength")
-gold_fig2_g_nodes <- c(
+schema_fig2_g_nodes <- c(
   "node_id", "display_label", "canonical_gene", "layer", "node_type", "degree", "strength",
   "betweenness", "eigenvector", "module_id", "module_label", "module_biological_label",
   "module_function_signature", "module_status", "scaffold_tier", "network_role",
   "layout_module", "module_n", "module_index", "grid_n", "module_x", "module_y",
   "within_rank", "within_n", "angle", "radius", "x", "y", "hub"
 )
-gold_fig2_g_edges <- c(
+schema_fig2_g_edges <- c(
   "source", "target", "edge_scope", "edge_type", "weight", "confidence", "evidence_source",
   "species_basis", "network_basis", "source_rank", "target_rank", "mutual_topk",
   "x_from", "y_from", "x_to", "y_to"
 )
-gold_fig3_nodes <- c("module_id", "module_label", "module_biological_label",
+schema_fig3_nodes <- c("module_id", "module_label", "module_biological_label",
                      "module_theme_signature", "scaffold_n", "core_n", "side")
-gold_fig3_bridges <- c("host_network_module", "pathogen_network_module", "bridge_weight", "axis_n")
-gold_fig3_rwr <- c("node_id", "layer", "display_label", "module_label", "degree",
+schema_fig3_bridges <- c("host_network_module", "pathogen_network_module", "bridge_weight", "axis_n")
+schema_fig3_rwr <- c("node_id", "layer", "display_label", "module_label", "degree",
                    "strict_member", "relaxed_member", "direct_evidence", "opposite_signal", "recruited")
-gold_fig3_prox <- c(
+schema_fig3_prox <- c(
   "host_module", "pathogen_module", "host_size", "pathogen_size", "host_reachable_n",
   "pathogen_reachable_n", "host_reachable_fraction", "pathogen_reachable_fraction",
   "closest_distance", "host_to_path_distance", "path_to_host_distance", "null_mean",
   "null_sd", "null_q025", "null_q975", "proximity_z", "empirical_p", "module_family",
   "proximity_fdr", "control_type", "proximity_support"
 )
-gold_fig4_union_nodes <- c("node_id", "selected_runs", "selection_frequency", "layer",
+schema_fig4_union_nodes <- c("node_id", "selected_runs", "selection_frequency", "layer",
                            "display_label", "module_id", "module_label", "strict_member",
                            "relaxed_member", "side_seed_percentile")
-gold_fig4_burden <- c("layer", "module_id", "module_label", "selected_nodes",
+schema_fig4_burden <- c("layer", "module_id", "module_label", "selected_nodes",
                       "mean_selection_frequency", "endpoint_n", "hub_n", "total_strength")
-gold_fig4_persist <- c("node_id", "selected_runs", "selection_frequency", "layer", "display_label",
+schema_fig4_persist <- c("node_id", "selected_runs", "selection_frequency", "layer", "display_label",
                        "module_id", "module_label", "strict_member", "relaxed_member",
                        "side_seed_percentile", "network_degree", "network_strength",
                        "forest_degree", "weighted_degree", "endpoint", "hub_score", "hub")
-gold_fig4_axis <- c(
+schema_fig4_axis <- c(
   "axis_id", "interaction_name", "pathogen_gene", "host_gene", "pathogen_nodes", "host_nodes",
   "interaction_type", "evidence_strength", "bridge_evidence_tier", "main_algorithm_bridge_gate",
   "evidence_source", "evidence_reference", "host_species_evidence", "species_adjusted_confidence",
@@ -217,7 +217,7 @@ gold_fig4_axis <- c(
   "host_program", "pathogen_program", "interface_score", "confidence", "persistence",
   "axis_label", "rank"
 )
-gold_fig5_nodes <- c(
+schema_fig5_nodes <- c(
   "node_id", "x0", "y0", "layer", "node_type", "display_label", "canonical_gene", "protein_name",
   "biological_theme", "module_id", "module_label", "module_signature", "seed_weight",
   "effect_value", "effect_direction", "p_value", "fdr", "mapped_to_reference_network",
@@ -230,23 +230,23 @@ gold_fig5_nodes <- c(
   "core_axis_endpoint", "rwr_parameter_stable", "pcsf_parameter_stable", "connector_node",
   "scaffold_role", "x", "y", "label", "hub"
 )
-gold_fig5_edges <- c(
+schema_fig5_edges <- c(
   "source", "target", "pair_a", "pair_b", "edge_scope", "edge_type", "weight", "confidence",
   "evidence_source", "species_basis", "network_basis", "interaction_name", "interaction_type",
   "evidence_reference", "host_species_evidence", "species_adjusted_confidence", "axis_id",
   "pcsf_edge_selected_runs", "pcsf_edge_frequency", "edge_semantics", "known_cross_layer_anchor",
   "algorithm_derived_cross_layer_edge", "mechanism_class", "x_from", "y_from", "x_to", "y_to"
 )
-gold_fig5_mod_nodes <- c("module_key", "layer", "module_label", "scaffold_nodes", "core_endpoint_n",
+schema_fig5_mod_nodes <- c("module_key", "layer", "module_label", "scaffold_nodes", "core_endpoint_n",
                          "hub_n", "degree_sum", "strength_sum", "odds_ratio", "ci_low", "ci_high", "fdr")
-gold_fig5_mod_edges <- c("from_module", "to_module", "edge_n", "weight_sum", "cross_axis_n")
-gold_fig5_enrich <- c("layer", "module_label", "selected_n", "selected_total", "background_n",
+schema_fig5_mod_edges <- c("from_module", "to_module", "edge_n", "weight_sum", "cross_axis_n")
+schema_fig5_enrich <- c("layer", "module_label", "selected_n", "selected_total", "background_n",
                       "background_total", "odds_ratio", "ci_low", "ci_high", "p_value", "fdr")
-gold_fig5_mech <- c("axis_id", "interaction_name", "pathogen_gene", "host_gene", "final_tier",
+schema_fig5_mech <- c("axis_id", "interaction_name", "pathogen_gene", "host_gene", "final_tier",
                     "aggregate_robustness_score", "host_module", "pathogen_module",
                     "direct_physical_edge", "interaction_type", "edge_type",
                     "species_adjusted_confidence", "mechanism_class")
-gold_fig5_coup <- c("host_module", "pathogen_module", "axis_n", "core_axis_n", "mean_score")
+schema_fig5_coup <- c("host_module", "pathogen_module", "axis_n", "core_axis_n", "mean_score")
 
 figure_data_final <- p("04_plot_data")
 stage <- tempfile(pattern = "theileria_figure_data_")
@@ -284,7 +284,6 @@ annot <- read_tab("02_processed_inputs", "02_evidence", "03_string_annotation_ca
     preferred_name = if_else(preferred_name %in% c("9913", "5874"), NA_character_, preferred_name),
     protein_name = annotation
   )
-inventory <- read_tab("02_processed_inputs", "04_inventory", "01_dataset_inventory.tsv")
 net_modules <- read_tab("03_algorithm_tables", "24_network_module_membership.tsv") %>%
   mutate(module_size = num(module_size))
 fun_modules <- read_tab("03_algorithm_tables", "14_functional_module_membership.tsv")
@@ -411,7 +410,7 @@ axis_cons <- axis_cons %>%
     algorithm_count = num(algorithm_count),
     threshold_consensus_frequency = num(threshold_consensus_frequency, default = NA)
   ) %>%
-  left_join(locked_axes, by = "biological_axis_id") %>%
+  left_join(canonical_axes, by = "biological_axis_id") %>%
   mutate(
     parasite_label = coalesce(parasite_label, clean_plot_text(parasite_factor_name)),
     host_label = coalesce(host_label, clean_plot_text(host_target_name)),
@@ -434,7 +433,7 @@ component_nodes <- axis_map %>%
     axis_records %>% select(axis_id, host_node, pathogen_node),
     by = "axis_id"
   ) %>%
-  left_join(locked_axes, by = "biological_axis_id") %>%
+  left_join(canonical_axes, by = "biological_axis_id") %>%
   mutate(
     parasite_label = coalesce(parasite_label, clean_plot_text(parasite_factor_name)),
     host_label = case_when(
@@ -443,7 +442,7 @@ component_nodes <- axis_map %>%
     )
   )
 
-locked_node_labels <- bind_rows(
+canonical_node_labels <- bind_rows(
   component_nodes %>% transmute(node_id = pathogen_node, display_label = parasite_label),
   component_nodes %>% transmute(node_id = host_node, display_label = host_label)
 ) %>%
@@ -451,7 +450,7 @@ locked_node_labels <- bind_rows(
   distinct(node_id, .keep_all = TRUE)
 
 uniprot_map_tsv <- p("02_processed_inputs", "03_id_map", "03_bovine_uniprot_gene_map.tsv")
-uniprot_fasta <- p("01_data", "01_raw", "PXD070746", "UP_Bos_taurus_tx9913_37504_231027.fasta")
+uniprot_fasta <- ""
 fasta_gn <- tibble(accession = character(), gene_symbol = character())
 if (file.exists(uniprot_map_tsv)) {
   fasta_gn <- read_tsv(uniprot_map_tsv, show_col_types = FALSE, progress = FALSE) %>%
@@ -508,7 +507,7 @@ para_names <- bind_rows(
   summarise(gene_symbol = first_known(gene_symbol), .groups = "drop")
 
 name_lookup <- bind_rows(
-  locked_node_labels %>% transmute(node_id, gene_symbol = display_label, priority = 1L),
+  canonical_node_labels %>% transmute(node_id, gene_symbol = display_label, priority = 1L),
   host_symbols %>% mutate(priority = 2L),
   para_names %>% mutate(priority = 3L)
 ) %>%
@@ -596,7 +595,7 @@ host_study_meta <- tribble(
     analyzable = TRUE,
     side = "host"
   )
-write_fig(ensure_cols(host_study_meta, gold_fig1_a), "01_figure_1", "01_panel_a_host_studies.tsv")
+write_fig(ensure_cols(host_study_meta, schema_fig1_a), "01_figure_1", "01_panel_a_host_studies.tsv")
 
 n_mapped <- nrow(host)
 n_any_vote <- sum(host$evidence_count >= 1)
@@ -635,7 +634,7 @@ host_vote_matrix <- lapply(independent_families, function(fam) {
   )
 }) %>% bind_rows() %>%
   left_join(host_core %>% select(node_id, gene_label, plot_order, module_label, shadow_high_confidence_member), by = "node_id")
-write_fig(ensure_cols(host_vote_matrix, gold_fig1_c), "01_figure_1", "03_panel_c_host_recurrence.tsv")
+write_fig(ensure_cols(host_vote_matrix, schema_fig1_c), "01_figure_1", "03_panel_c_host_recurrence.tsv")
 
 host_stats <- host_core %>%
   transmute(
@@ -651,7 +650,7 @@ host_stats <- host_core %>%
     median_standardized_effect = NA_real_,
     independent_evidence_count, evidence_count, independent_sources
   )
-write_fig(ensure_cols(host_stats, gold_fig1_d), "01_figure_1", "04_panel_d_host_statistics.tsv")
+write_fig(ensure_cols(host_stats, schema_fig1_d), "01_figure_1", "04_panel_d_host_statistics.tsv")
 
 host_with_mod <- host %>%
   left_join(host_mod %>% select(node_id, module_id, host_module_size = module_size), by = "node_id") %>%
@@ -683,7 +682,7 @@ host_module_burden <- host_with_mod %>%
   ) %>%
   mutate(module_size = if_else(is.finite(module_size), module_size, as.numeric(scaffold_n))) %>%
   arrange(desc(core_n), desc(scaffold_n), module_id)
-write_fig(ensure_cols(host_module_burden, gold_fig1_e), "01_figure_1", "05_panel_e_host_functions.tsv")
+write_fig(ensure_cols(host_module_burden, schema_fig1_e), "01_figure_1", "05_panel_e_host_functions.tsv")
 
 host_degree <- degree_from_edges(host_edges_raw)
 host_graph_nodes <- sort(unique(c(host_edges_raw$source, host_edges_raw$target)))
@@ -743,8 +742,8 @@ if (nrow(host_edge_tbl) > 380000L) {
 }
 
 host_full_layout <- layout_network_by_module(host_node_tbl, host_edge_tbl, seed = 20260903L)
-write_fig(ensure_cols(host_full_layout$nodes, gold_fig1_g_nodes), "01_figure_1", "06_panel_g_host_network_nodes.tsv")
-write_fig(ensure_cols(host_full_layout$edges, gold_fig1_g_edges), "01_figure_1", "07_panel_g_host_network_edges.tsv")
+write_fig(ensure_cols(host_full_layout$nodes, schema_fig1_g_nodes), "01_figure_1", "06_panel_g_host_network_nodes.tsv")
+write_fig(ensure_cols(host_full_layout$edges, schema_fig1_g_edges), "01_figure_1", "07_panel_g_host_network_edges.tsv")
 
 # ---------------------------------------------------------------------------
 # Figure 2
@@ -770,7 +769,7 @@ para_study_meta <- tribble(
     side = "pathogen",
     voting_family = TRUE
   )
-write_fig(ensure_cols(para_study_meta, gold_fig2_a), "02_figure_2", "01_panel_a_pathogen_studies.tsv")
+write_fig(ensure_cols(para_study_meta, schema_fig2_a), "02_figure_2", "01_panel_a_pathogen_studies.tsv")
 
 write_fig(tibble(
   stage = c(
@@ -849,14 +848,14 @@ para_edge_tbl <- para_edges_raw %>%
     confidence = NA_real_,
     evidence_source = "STRING",
     species_basis = "Theileria_annulata",
-    network_basis = "parasite_string_network_v1",
+    network_basis = "parasite_string_network_400",
     source_rank = NA_real_,
     target_rank = NA_real_,
     mutual_topk = NA
   )
 para_full_layout <- layout_network_by_module(para_node_tbl, para_edge_tbl, seed = 20260904L)
-write_fig(ensure_cols(para_full_layout$nodes, gold_fig2_g_nodes), "02_figure_2", "05_panel_g_pathogen_network_nodes.tsv")
-write_fig(ensure_cols(para_full_layout$edges, gold_fig2_g_edges), "02_figure_2", "06_panel_g_pathogen_network_edges.tsv")
+write_fig(ensure_cols(para_full_layout$nodes, schema_fig2_g_nodes), "02_figure_2", "05_panel_g_pathogen_network_nodes.tsv")
+write_fig(ensure_cols(para_full_layout$edges, schema_fig2_g_edges), "02_figure_2", "06_panel_g_pathogen_network_edges.tsv")
 
 para_functions <- para_node_tbl %>%
   filter(network_role %in% c("Core", "Accessible scaffold")) %>%
@@ -882,7 +881,7 @@ para_functions <- para_node_tbl %>%
   ) %>%
   mutate(module_size = if_else(is.finite(module_size), module_size, as.numeric(scaffold_n))) %>%
   arrange(desc(core_n), desc(scaffold_n))
-write_fig(ensure_cols(para_functions, gold_fig2_e), "02_figure_2", "04_panel_e_pathogen_functions.tsv")
+write_fig(ensure_cols(para_functions, schema_fig2_e), "02_figure_2", "04_panel_e_pathogen_functions.tsv")
 
 write_fig(
   para_node_tbl %>%
@@ -942,7 +941,7 @@ module_bridges <- bind_rows(
 ) %>%
   group_by(host_network_module, pathogen_network_module) %>%
   summarise(bridge_weight = max(bridge_weight, na.rm = TRUE), axis_n = max(axis_n, na.rm = TRUE), .groups = "drop")
-write_fig(ensure_cols(module_bridges, gold_fig3_bridges), "03_figure_3", "02_panel_a_module_bridges.tsv")
+write_fig(ensure_cols(module_bridges, schema_fig3_bridges), "03_figure_3", "02_panel_a_module_bridges.tsv")
 
 host_scaf_ids <- host$node_id[host$independent_scaffold]
 host_core_ids <- host$node_id[host$display_core]
@@ -979,7 +978,7 @@ module_nodes_fig3 <- tibble(module_id = fig3_module_ids) %>%
     }, integer(1))
   ) %>%
   mutate(scaffold_n = pmax(scaffold_n, 1L))
-write_fig(ensure_cols(module_nodes_fig3, gold_fig3_nodes), "03_figure_3", "01_panel_a_module_nodes.tsv")
+write_fig(ensure_cols(module_nodes_fig3, schema_fig3_nodes), "03_figure_3", "01_panel_a_module_nodes.tsv")
 
 rwr_landscape <- rwr %>%
   left_join(name_lookup, by = "node_id") %>%
@@ -1007,7 +1006,7 @@ rwr_landscape <- rwr %>%
     opposite_side_rwr_percentile, same_side_diffusion_percentile
   ) %>%
   filter(is.finite(direct_evidence), is.finite(opposite_signal))
-write_fig(ensure_cols(rwr_landscape, gold_fig3_rwr), "03_figure_3", "03_panel_b_rwr_landscape.tsv")
+write_fig(ensure_cols(rwr_landscape, schema_fig3_rwr), "03_figure_3", "03_panel_b_rwr_landscape.tsv")
 
 proximity_out <- proximity %>%
   left_join(
@@ -1023,7 +1022,7 @@ proximity_out <- proximity %>%
     null_q975 = NA_real_,
     control_type = NA_character_
   )
-write_fig(ensure_cols(proximity_out, gold_fig3_prox), "03_figure_3", "04_panel_e_module_proximity.tsv")
+write_fig(ensure_cols(proximity_out, schema_fig3_prox), "03_figure_3", "04_panel_e_module_proximity.tsv")
 
 # ---------------------------------------------------------------------------
 # Figure 4
@@ -1048,7 +1047,7 @@ pcsf_nodes_ann <- pcsf_nodes %>%
       TRUE ~ coalesce(para_relaxed, relaxed_member)
     )
   )
-write_fig(ensure_cols(pcsf_nodes_ann, gold_fig4_union_nodes), "04_figure_4", "02_panel_a_pcsf_union_nodes.tsv")
+write_fig(ensure_cols(pcsf_nodes_ann, schema_fig4_union_nodes), "04_figure_4", "02_panel_a_pcsf_union_nodes.tsv")
 write_fig(pcsf_edges, "04_figure_4", "03_panel_a_pcsf_union_edges.tsv")
 
 stopifnot(sum(pcsf_nodes$selection_frequency >= 0.5) == 104L)
@@ -1120,7 +1119,7 @@ pcsf_module_burden <- pcsf_node_annotated %>%
     .groups = "drop"
   ) %>%
   arrange(layer, desc(selected_nodes), desc(mean_selection_frequency), module_label)
-write_fig(ensure_cols(pcsf_module_burden, gold_fig4_burden), "04_figure_4", "06_panel_c_pcsf_module_burden.tsv")
+write_fig(ensure_cols(pcsf_module_burden, schema_fig4_burden), "04_figure_4", "06_panel_c_pcsf_module_burden.tsv")
 
 axis_descriptor <- axis_cons %>%
   mutate(
@@ -1170,10 +1169,10 @@ axis_descriptor <- axis_cons %>%
   arrange(desc(num(interface_score)), biological_axis_id) %>%
   mutate(rank = row_number())
 stopifnot(!any(str_detect(coalesce(axis_descriptor$axis_label, ""), "TA_15795\\?")))
-write_fig(ensure_cols(axis_descriptor, gold_fig4_axis), "04_figure_4", "07_panel_d_axis_descriptor.tsv")
+write_fig(ensure_cols(axis_descriptor, schema_fig4_axis), "04_figure_4", "07_panel_d_axis_descriptor.tsv")
 write_fig(ensure_cols(
   pcsf_node_annotated %>% arrange(layer, desc(selection_frequency), desc(forest_degree), display_label),
-  gold_fig4_persist
+  schema_fig4_persist
 ), "04_figure_4", "08_panel_f_pcsf_node_persistence.tsv")
 
 # ---------------------------------------------------------------------------
@@ -1440,14 +1439,14 @@ program_coupling <- axis_coupling %>%
   ) %>%
   arrange(desc(core_axis_n), desc(axis_n), desc(mean_score), host_module, pathogen_module)
 
-write_fig(ensure_cols(final_xy, gold_fig5_nodes), "05_figure_5", "01_panel_a_final_nodes.tsv")
-write_fig(ensure_cols(final_edge_xy, gold_fig5_edges), "05_figure_5", "02_panel_a_final_edges.tsv")
-write_fig(ensure_cols(module_nodes5, gold_fig5_mod_nodes), "05_figure_5", "03_panel_b_module_nodes.tsv")
-write_fig(ensure_cols(module_edges5, gold_fig5_mod_edges), "05_figure_5", "04_panel_b_module_edges.tsv")
-write_fig(ensure_cols(host_enrichment, gold_fig5_enrich), "05_figure_5", "05_panel_c_host_module_enrichment.tsv")
-write_fig(ensure_cols(pathogen_enrichment, gold_fig5_enrich), "05_figure_5", "06_panel_c_pathogen_module_enrichment.tsv")
-write_fig(ensure_cols(program_coupling, gold_fig5_coup), "05_figure_5", "07_panel_d_program_coupling.tsv")
-write_fig(ensure_cols(core_mechanisms, gold_fig5_mech), "05_figure_5", "08_panel_d_core_mechanisms.tsv")
+write_fig(ensure_cols(final_xy, schema_fig5_nodes), "05_figure_5", "01_panel_a_final_nodes.tsv")
+write_fig(ensure_cols(final_edge_xy, schema_fig5_edges), "05_figure_5", "02_panel_a_final_edges.tsv")
+write_fig(ensure_cols(module_nodes5, schema_fig5_mod_nodes), "05_figure_5", "03_panel_b_module_nodes.tsv")
+write_fig(ensure_cols(module_edges5, schema_fig5_mod_edges), "05_figure_5", "04_panel_b_module_edges.tsv")
+write_fig(ensure_cols(host_enrichment, schema_fig5_enrich), "05_figure_5", "05_panel_c_host_module_enrichment.tsv")
+write_fig(ensure_cols(pathogen_enrichment, schema_fig5_enrich), "05_figure_5", "06_panel_c_pathogen_module_enrichment.tsv")
+write_fig(ensure_cols(program_coupling, schema_fig5_coup), "05_figure_5", "07_panel_d_program_coupling.tsv")
+write_fig(ensure_cols(core_mechanisms, schema_fig5_mech), "05_figure_5", "08_panel_d_core_mechanisms.tsv")
 
 expected <- c(
   "01_figure_1/01_panel_a_host_studies.tsv", "01_figure_1/02_panel_b_host_attrition.tsv",
@@ -1489,9 +1488,9 @@ for (fig in sprintf("%02d_figure_%d", 1:5, 1:5)) {
 contract <- c(
   "# 09 Figure-data contract",
   "",
-  "Formatted panel TSVs live under `02_results/02_figure_data/figure_1` … `figure_5`.",
-  "Parent-level `fig01_*` copies from `08_export_publication_data.py` are left in place.",
-  "Algorithm tables under `02_results/04_intermediate/01_algorithms/` are not modified.",
+  "Formatted panel TSVs live under `04_plot_data/01_figure_1` … `figure_5`.",
+  "Derived tables under `03_algorithm_tables/` are left unmodified.",
+  "Algorithm tables under `03_algorithm_tables/` are not modified.",
   "",
   "## Funnel",
   "",
@@ -1530,7 +1529,7 @@ contract <- c(
   "",
   if (length(contract_notes)) paste(c("## Notes", "", paste("-", contract_notes)), collapse = "\n") else NULL
 )
-if (dir.exists(p("00_docs"))) writeLines(contract[!is.na(contract)], p("00_docs", "09_FIGURE_DATA_CONTRACT.md"))
+# Panel data staging and publication complete.
 
 manifest <- list.files(figure_data_final, pattern = "^[0-9]{2}_panel_.*\\.tsv$", recursive = TRUE)
 manifest <- sort(manifest[str_detect(manifest, "^0[1-5]_figure_[1-5]/")])

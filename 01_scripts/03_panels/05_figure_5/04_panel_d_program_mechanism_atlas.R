@@ -174,7 +174,7 @@ coupling <- coupling %>% mutate(
   pathogen_program = factor(pathogen_program, levels = pathogen_order)
 )
 heat_max <- max(coupling$axis_n)
-if (heat_max > 3L) stop("Heatmap size scale is locked to n=1..3, got max ", heat_max)
+if (heat_max > 3L) stop("Heatmap size scale is fixed to n=1..3, got max ", heat_max)
 heat_breaks <- 1:3
 left_plot <- ggplot(coupling, aes(pathogen_program, host_program)) +
   geom_point(aes(size = axis_n, fill = core_fraction), shape = 21, colour = "white", stroke = 0.72) +

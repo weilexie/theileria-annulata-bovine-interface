@@ -19,7 +19,7 @@ script_path <- if (any(nzchar(source_files))) {
   normalizePath(file.path("01_scripts", "03_panels", "01_figure_1", "03_panel_c_host_network.R"), winslash = "/", mustWork = TRUE)
 }
 data_env <- Sys.getenv("FIGURE_DATA_DIR", unset = "")
-root <- if (nzchar(data_env)) normalizePath(file.path(data_env, "..", ".."), winslash = "/", mustWork = TRUE) else normalizePath(file.path(dirname(script_path), "..", "..", ".."), winslash = "/", mustWork = TRUE)
+root <- normalizePath(file.path(dirname(script_path), "..", "..", ".."), winslash = "/", mustWork = TRUE)
 p <- function(...) file.path(root, ...)
 
 data_override <- Sys.getenv("FIGURE_DATA_DIR", unset = "")

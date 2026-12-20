@@ -41,7 +41,7 @@ data_dir <- data_candidates[
     file.exists(file.path(data_candidates, "05_figure_5", "01_panel_a_final_nodes.tsv"))
 ][1]
 if (is.na(data_dir)) stop("Figure-data directory not found.")
-fig_dir <- file.path(data_dir, "figure_5")
+fig_dir <- file.path(data_dir, "05_figure_5")
 read_fig <- function(file) read_tsv(
   file.path(fig_dir, file), show_col_types = FALSE, progress = FALSE,
   na = c("", "NA", "NaN")

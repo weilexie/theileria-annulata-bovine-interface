@@ -5,6 +5,8 @@
 #   heterogeneous graph -> PCSF persistence
 #   curated interaction axes -> evidence gate plus algorithm consensus
 
+invisible(Sys.setlocale("LC_COLLATE", "C"))
+
 suppressPackageStartupMessages({
   library(dplyr)
   library(igraph)
@@ -30,7 +32,7 @@ rank01 <- function(x) {
   z
 }
 collapse_values <- function(x) paste(sort(unique(x[!is.na(x) & nzchar(x)])), collapse = ";")
-safe_z <- function(observed, null) if (sd(null) > 0) (observed - mean(null)) / sd(null) else NA_real_
+safe_z <- function(observed, null) { s <- sd(null); if (is.finite(s) && s > 1e-12) (observed - mean(null)) / s else NA_real_ }
 
 out_dir <- p("03_algorithm_tables")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

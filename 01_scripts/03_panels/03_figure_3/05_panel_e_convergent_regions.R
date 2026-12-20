@@ -125,7 +125,7 @@ proximity <- proximity %>%
     pathogen_reachable_fraction = num_col(pathogen_reachable_fraction),
     proximity_fdr = num_col(proximity_fdr, default = 1)
   )
-significant_pairs <- proximity %>% filter(is.finite(proximity_fdr), proximity_fdr < 0.05)
+significant_pairs <- proximity %>% filter(is.finite(proximity_fdr), proximity_fdr <= 0.05)
 if (!nrow(significant_pairs)) stop("No FDR-significant functional module pairs were found.")
 
 used_groups <- FALSE

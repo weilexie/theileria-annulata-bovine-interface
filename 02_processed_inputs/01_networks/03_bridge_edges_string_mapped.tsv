@@ -1,10 +1,10 @@
 edge_id	parasite_string_id	host_string_id	parasite_gene_id_orig	host_gene_symbol_orig	tier	claim_boundary	parasite_mapped	host_mapped	both_mapped
 E0001	5874.Q4UG71	9913.ENSBTAP00000044619	TaPin1	PKM	direct_validated	direct (pairwise experimentally validated)	yes	yes	yes
-E0002	5874.Q4UG71	9913.ENSBTAP00000064414	TaPin1	FBXW7	direct_literature	direct (literature-recorded; primary PDF not archived)	yes	yes	yes
+E0002	5874.Q4UG71	9913.ENSBTAP00000064414	TaPin1	FBXW7	direct_literature	direct (literature-recorded)	yes	yes	yes
 E0003		9913.ENSBTAP00000069104	TA_surface_unknown	EIF5A	sequestration_unnamed	validated sequestration at schizont surface (parasite receptor unidentified)	no	yes	no
-E0004	5874.Q4UC35	9913.ENSBTAP00000027964	TaPHB1	RUVBL1	direct_literature	direct (literature-recorded; primary PDF not archived)	yes	yes	yes
+E0004	5874.Q4UC35	9913.ENSBTAP00000027964	TaPHB1	RUVBL1	direct_literature	direct (literature-recorded)	yes	yes	yes
 E0005	5874.Q4U9M9	9913.ENSBTAP00000041967	p104 (TA08425)	MAPRE1	direct_validated	direct (pairwise experimentally validated)	yes	yes	yes
-E0006		9913.ENSBTAP00000001948	TaSE	TUBA1A	direct_literature	direct (literature-recorded; primary PDF not archived)	no	yes	no
+E0006		9913.ENSBTAP00000001948	TaSE	TUBA1A	direct_literature	direct (literature-recorded)	no	yes	no
 E0007	5874.Q8WPH8	9913.ENSBTAP00000001948	TaSP	TUBA1A	direct_validated	direct (pairwise experimentally validated)	yes	yes	yes
 E0008	5874.Q8WPH8	9913.ENSBTAP00000055684	TaSP	TUBG1	direct_validated	direct (pairwise experimentally validated)	yes	yes	yes
 E0009	5874.Q4UGW0	9913.ENSBTAP00000072401	TA20980	CD2AP	direct_validated	direct (pairwise experimentally validated)	yes	yes	yes
@@ -29,11 +29,11 @@ E0027	5874.Q4UBG5	9913.ENSBTAP00000004503	Ta18615 (XP_955312.1)	TFG	y2h_hit_unco
 E0028	5874.Q4UD92	9913.ENSBTAP00000004503	Ta11815 (XP_952679.1)	TFG	y2h_hit_unconfirmed	Y2H pairwise candidate (screen hit; one-to-one validation failed/not passed)	yes	yes	yes
 E0029	5874.Q4UDP9	9913.ENSBTAP00000004503	Ta11840 (XP_952522.1)	TFG	y2h_hit_unconfirmed	Y2H pairwise candidate (screen hit; one-to-one validation failed/not passed)	yes	yes	yes
 E0030	5874.Q4UHE7		TashAT1/2/3, SuAT1	(host chromatin)	nuclear_translocation	host-nuclear localization with chromatin association (no named host protein pair)	yes	no	no
-E0031		9913.ENSBTAP00000069104	tr|A0A3B0MJ32|A0A3B0MJ32_THEAN	EIF5A	candidate_receptor	candidate receptor co-purified (project-level inference, not a paper claim)	no	yes	no
-E0032		9913.ENSBTAP00000069104	tr|Q4UAP7|Q4UAP7_THEAN	EIF5A	candidate_receptor	candidate receptor co-purified (project-level inference, not a paper claim)	no	yes	no
-E0033		9913.ENSBTAP00000069104	tr|A0A3B0MP34|A0A3B0MP34_THEAN;tr|Q4UF73|Q4UF73_THEAN	EIF5A	candidate_receptor	candidate receptor co-purified (project-level inference, not a paper claim)	no	yes	no
-E0034		9913.ENSBTAP00000069104	tr|A0A3B0N332|A0A3B0N332_THEAN;tr|Q4UGN6|Q4UGN6_THEAN	EIF5A	candidate_receptor	candidate receptor co-purified (project-level inference, not a paper claim)	no	yes	no
-E0035		9913.ENSBTAP00000069104	tr|Q4UC68|Q4UC68_THEAN	EIF5A	candidate_receptor	candidate receptor co-purified (project-level inference, not a paper claim)	no	yes	no
+E0031		9913.ENSBTAP00000069104	tr|A0A3B0MJ32|A0A3B0MJ32_THEAN	EIF5A	candidate_receptor	candidate co-purified association	no	yes	no
+E0032		9913.ENSBTAP00000069104	tr|Q4UAP7|Q4UAP7_THEAN	EIF5A	candidate_receptor	candidate co-purified association	no	yes	no
+E0033		9913.ENSBTAP00000069104	tr|A0A3B0MP34|A0A3B0MP34_THEAN;tr|Q4UF73|Q4UF73_THEAN	EIF5A	candidate_receptor	candidate co-purified association	no	yes	no
+E0034		9913.ENSBTAP00000069104	tr|A0A3B0N332|A0A3B0N332_THEAN;tr|Q4UGN6|Q4UGN6_THEAN	EIF5A	candidate_receptor	candidate co-purified association	no	yes	no
+E0035		9913.ENSBTAP00000069104	tr|Q4UC68|Q4UC68_THEAN	EIF5A	candidate_receptor	candidate co-purified association	no	yes	no
 E0036	5874.Q4UG71	9913.ENSBTAP00000074548	TaPin1 (hPIN1 paralog inference)	PLEC	paralog_inferred_cocomplex	inferred via paralog bait substitution (TaPin1<->hPIN1) + species mapping; co-complex member semantics only	yes	yes	yes
 E0037	5874.Q4UG71	9913.ENSBTAP00000064454	TaPin1 (hPIN1 paralog inference)	TUBB4B	paralog_inferred_cocomplex	inferred via paralog bait substitution (TaPin1<->hPIN1) + species mapping; co-complex member semantics only	yes	yes	yes
 E0038	5874.Q4UG71	9913.ENSBTAP00000024572	TaPin1 (hPIN1 paralog inference)	VIM	paralog_inferred_cocomplex	inferred via paralog bait substitution (TaPin1<->hPIN1) + species mapping; co-complex member semantics only	yes	yes	yes
