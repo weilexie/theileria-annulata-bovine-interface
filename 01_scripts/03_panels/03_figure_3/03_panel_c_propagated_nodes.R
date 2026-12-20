@@ -75,7 +75,7 @@ required <- c(
 missing_cols <- setdiff(required, names(nodes))
 if (length(missing_cols)) stop("Missing required columns: ", paste(missing_cols, collapse = ", "))
 
-locked_pref <- c(
+priority_labels <- c(
   "p104", "TaPin1", "TaCP", "TaSP", "MAPRE1", "PKM",
   "CD2AP", "TA20980", "MED21", "FBXW7"
 )
@@ -95,7 +95,7 @@ is_labelable <- function(x) {
     !str_detect(z, regex("^ENS", ignore_case = TRUE)) &
     !str_detect(z, "^LOC[0-9]") &
     !str_detect(z, "[\u4e00-\u9fff]") &
-    (z %in% locked_pref | !str_detect(z, "^TA[_-]?[0-9]+\\??$"))
+    (z %in% priority_labels | !str_detect(z, "^TA[_-]?[0-9]+\\??$"))
 }
 
 nodes <- nodes %>%
@@ -188,12 +188,12 @@ nodes <- nodes %>%
   ) %>%
   ungroup()
 
-locked_nodes <- nodes %>% filter(display_label %in% locked_pref)
+priority_nodes <- nodes %>% filter(display_label %in% priority_labels)
 row_keys <- nodes %>%
   filter(is_labelable(display_label)) %>%
   group_by(layer, functional_module) %>%
   arrange(
-    desc(display_label %in% locked_pref),
+    desc(display_label %in% priority_labels),
     desc(opposite_signal),
     desc(direct_evidence),
     desc(degree_plot),
@@ -202,7 +202,7 @@ row_keys <- nodes %>%
   ) %>%
   slice_head(n = 1) %>%
   ungroup()
-key_nodes <- bind_rows(locked_nodes, row_keys) %>%
+key_nodes <- bind_rows(priority_nodes, row_keys) %>%
   distinct(node_id, .keep_all = TRUE)
 
 host_colour <- blue_dark

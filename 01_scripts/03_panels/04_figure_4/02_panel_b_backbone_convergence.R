@@ -46,7 +46,7 @@ looks_like_gene <- function(x) {
     !str_detect(z, "^[OPQ][0-9][A-Z0-9]{3}[0-9]$")
 }
 
-locked_keep <- c("p104", "MAPRE1", "CD2AP")
+key_labels <- c("p104", "MAPRE1", "CD2AP")
 
 # Open packed FR cores without changing the bounding box.
 expand_core <- function(x, y, power) {
@@ -226,13 +226,13 @@ diag(nn_mat) <- Inf
 nodes$nn <- apply(nn_mat, 1, min)
 
 # standard 4b: 4 hubs/layer get geom_label_repel beside the node (inside the
-# panel). Other high-frequency genes are written inside the dot. Locked
+# panel). Other high-frequency genes are written inside the dot. Key
 # interface ends are boxed if they are not already hubs.
 hubs <- nodes %>%
   group_by(layer) %>%
   slice_max(hub_score, n = 4, with_ties = FALSE) %>%
   ungroup()
-hubs <- bind_rows(hubs, nodes %>% filter(display_label %in% locked_keep)) %>%
+hubs <- bind_rows(hubs, nodes %>% filter(display_label %in% key_labels)) %>%
   distinct(node_id, .keep_all = TRUE)
 hub_ids <- hubs$node_id
 

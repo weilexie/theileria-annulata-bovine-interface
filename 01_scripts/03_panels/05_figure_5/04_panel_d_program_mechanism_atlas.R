@@ -125,8 +125,8 @@ if (any(is.na(axes$mechanism))) stop("Unmapped mechanism class in retained axes.
 if (any(str_detect(paste(axes$interaction, axes$pathogen_factor, axes$host_target), "TA_15795"))) {
   stop("Forbidden label TA_15795? reached the mechanism atlas.")
 }
-locked_ids <- c(core_axis_ids, extended_axis_ids)
-if (nrow(axes) != 11L || !setequal(axes$axis_id_key, locked_ids)) {
+retained_axis_ids <- c(core_axis_ids, extended_axis_ids)
+if (nrow(axes) != 11L || !setequal(axes$axis_id_key, retained_axis_ids)) {
   stop(sprintf(
     "Expected 11 retained axes, got %d: %s",
     nrow(axes), paste(axes$axis_id_key, collapse = ", ")
