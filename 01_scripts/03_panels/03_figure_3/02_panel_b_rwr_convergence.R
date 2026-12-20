@@ -111,7 +111,7 @@ recruited_nodes <- rw %>%
     )
   )
 
-# Sit the two-line label on the gate line, in a gap that does not cover
+# Sit the two-line label on the threshold line, in a gap that does not cover
 # the recruited cluster (host ~32%, pathogen ~25%).
 gate_labels <- tibble(
   layer = factor(c("host", "pathogen"), levels = levels(rw$layer)),

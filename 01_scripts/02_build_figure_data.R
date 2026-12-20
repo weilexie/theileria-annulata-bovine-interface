@@ -1162,7 +1162,7 @@ axis_descriptor <- axis_cons %>%
   mutate(
     algorithm_combination = {
       z <- c("RWR", "Proximity", "PCSF")[c(isTRUE(rwr_support), isTRUE(proximity_support), isTRUE(pcsf_support))]
-      if (length(z)) paste(z, collapse = "+") else "No algorithm gate"
+      if (length(z)) paste(z, collapse = "+") else "No algorithm support"
     }
   ) %>%
   ungroup() %>%

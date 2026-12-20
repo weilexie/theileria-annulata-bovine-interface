@@ -167,7 +167,7 @@ dea_to_votes <- function(dea, study_family, gene_keys) {
     )
 }
 
-display_core_recurrence_gold <- function(core, p) {
+display_core_recurrence_matrix <- function(core, p) {
   gene_keys <- str_to_upper(as.character(core$gene_label))
   proteome <- bind_rows(lapply(host_family_levels, function(fam) {
     src <- if (fam %in% independent_families) core$independent_sources else core$all_sources

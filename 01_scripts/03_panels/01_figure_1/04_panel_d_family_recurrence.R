@@ -39,7 +39,7 @@ d_x_labels <- c(
 theme_panel <- theme_classic(base_size = 8, base_family = "sans") + theme(panel.grid = element_blank(), axis.line = element_blank(), panel.border = element_rect(fill = NA, colour = "#DCE3E7", linewidth = 0.35), axis.ticks = element_line(linewidth = 0.3, colour = ink), axis.text = element_text(colour = ink), axis.title = element_text(colour = ink), legend.position = "bottom", legend.justification = "center", legend.box.just = "center", legend.direction = "horizontal", legend.box = "horizontal", legend.key = element_blank(), legend.key.height = unit(2.8, "mm"), legend.key.width = unit(4.1, "mm"), legend.spacing.x = unit(1.4, "mm"), legend.box.spacing = unit(2.0, "mm"), legend.margin = margin(t = 1.5), plot.margin = margin(6, 8, 5, 8), panel.background = element_rect(fill = "white", colour = NA), plot.background = element_rect(fill = "white", colour = NA))
 
 core <- display_core_catalog(read_fig, p)
-recurrence <- display_core_recurrence_gold(core, p)
+recurrence <- display_core_recurrence_matrix(core, p)
 if (n_distinct(recurrence$gene_label) != nrow(core)) stop("F1d gene order drifted from the shared display-core catalog.")
 if (!n_distinct(recurrence$vote) || !"Up" %in% recurrence$vote) stop("F1d recurrence matrix has no Up votes.")
 dots <- recurrence %>% filter(vote %in% c("Up", "Down"), is.finite(sig), sig > 0)

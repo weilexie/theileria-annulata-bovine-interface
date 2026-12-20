@@ -32,7 +32,7 @@ od <- Sys.getenv("FIGURE_OUTPUT_DIR", "")
 out <- if (nzchar(od)) od else p("06_panel_output", "04_figure_4")
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 
-# standard uses a grey point stroke; fills/rings stay in the locked interface purple family.
+# standard uses a grey point stroke; fills/rings stay in the interface purple family.
 outline <- "#748087"
 lock_order <- c(core_axis_ids, extended_axis_ids)
 

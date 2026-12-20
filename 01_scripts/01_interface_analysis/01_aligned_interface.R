@@ -3,7 +3,7 @@
 #   continuous side evidence -> bidirectional RWR
 #   independently defined network modules -> cross-species proximity
 #   heterogeneous graph -> PCSF persistence
-#   curated interaction axes -> evidence gate plus algorithm consensus
+#   curated interaction axes -> evidence criteria plus algorithm consensus
 
 invisible(Sys.setlocale("LC_COLLATE", "C"))
 
@@ -368,7 +368,7 @@ rewire_once <- function(path_ids, host_ids, n_swap = 200L) {
     ij <- sample.int(length(q), 2L); i <- ij[[1]]; j <- ij[[2]]
     if (q[[i]] == q[[j]] || h[[i]] == h[[j]]) next
     if (any(q == q[[i]] & h == h[[j]]) || any(q == q[[j]] & h == h[[i]])) next
-    tmp <- h[[i]]; h[[i]] <- h[[j]]; h[[j]] <- tmp; accepted <- accepted + 1L
+    swap_val <- h[[i]]; h[[i]] <- h[[j]]; h[[j]] <- swap_val; accepted <- accepted + 1L
     if (accepted >= n_swap) break
   }
   list(path = q, host = h, accepted = accepted)
