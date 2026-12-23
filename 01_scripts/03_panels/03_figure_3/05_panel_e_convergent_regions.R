@@ -172,7 +172,7 @@ pathogen_regions <- significant_pairs %>%
 region_summary <- bind_rows(host_regions, pathogen_regions) %>%
   mutate(
     side = factor(side, levels = c("Host", "Pathogen")),
-    module_label = paste0(as.character(side), "  ·  ", module_id)
+    module_label = paste0(as.character(side), "  \u00b7  ", module_id)
   ) %>%
   arrange(side, significant_partner_n, module_size, module_id) %>%
   mutate(module_label = factor(module_label, levels = rev(unique(module_label))))

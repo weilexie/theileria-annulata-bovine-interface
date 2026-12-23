@@ -157,7 +157,7 @@ edges_raw <- edges_raw %>%
     extended_axis = axis_tier == "Extended"
   )
 
-# Never draw context-only p104–CLASP1 on the core atlas.
+# Never draw context-only p104-CLASP1 on the core atlas.
 edges_raw <- edges_raw %>%
   mutate(
     retained_axis = retained_axis & !str_detect(coalesce(interaction_name, axis_id_key, ""), "CLASP1"),

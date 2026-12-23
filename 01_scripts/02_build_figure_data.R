@@ -280,10 +280,7 @@ para <- read_tab("02_processed_inputs", "02_evidence", "02_parasite_accessible.t
     preferred_name = clean_plot_text(preferred_name)
   )
 annot <- read_tab("02_processed_inputs", "02_evidence", "03_string_annotation_cache.tsv") %>%
-  mutate(
-    preferred_name = if_else(preferred_name %in% c("9913", "5874"), NA_character_, preferred_name),
-    protein_name = annotation
-  )
+  mutate(protein_name = annotation)
 net_modules <- read_tab("03_algorithm_tables", "24_network_module_membership.tsv") %>%
   mutate(module_size = num(module_size))
 fun_modules <- read_tab("03_algorithm_tables", "14_functional_module_membership.tsv")
@@ -1488,7 +1485,7 @@ for (fig in sprintf("%02d_figure_%d", 1:5, 1:5)) {
 contract <- c(
   "# 09 Figure-data contract",
   "",
-  "Formatted panel TSVs live under `04_plot_data/01_figure_1` … `figure_5`.",
+  "Formatted panel TSVs live under `04_plot_data/01_figure_1` \u2026 `figure_5`.",
   "Derived tables under `03_algorithm_tables/` are left unmodified.",
   "Algorithm tables under `03_algorithm_tables/` are not modified.",
   "",

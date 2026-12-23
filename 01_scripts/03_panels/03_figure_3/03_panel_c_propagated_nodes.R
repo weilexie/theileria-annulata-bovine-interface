@@ -140,7 +140,7 @@ nodes <- nodes %>%
   )
 
 wrap_c_y <- function(prefix, module, n) {
-  pre <- paste0(prefix, " · ")
+  pre <- paste0(prefix, " \u00b7 ")
   nlab <- paste0("(n = ", n, ")")
   head <- paste0(pre, module)
   if (grepl(" / ", module, fixed = TRUE)) {

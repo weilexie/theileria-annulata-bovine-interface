@@ -242,7 +242,7 @@ edges <- raw_edges %>%
 stable_edges <- edges %>% filter(selection_frequency >= 0.944)
 hub_edges <- edges %>% filter(source %in% hub_ids | target %in% hub_ids)
 high <- nodes %>% filter(selection_frequency >= 0.999)
-# Host gene symbols fit on one line. Pathogen loci are TA##### — wrap to
+# Host gene symbols fit on one line. Pathogen loci are TA##### -- wrap to
 # two lines so the black text stays inside the circle.
 fits_in_dot <- function(z) {
   nchar(z) <= 6L & !str_detect(z, "^TA[0-9]{4,}$") & !str_detect(z, "^TA_")

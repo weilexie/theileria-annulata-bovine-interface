@@ -226,7 +226,7 @@ in_node_label <- function(z) {
 }
 
 # Two retained core axes that appear in the BPQ table. The table05 2/2
-# layer also contains context-only p104–CLASP1; that pair stays off Figure 5.
+# layer also contains context-only p104-CLASP1; that pair stays off Figure 5.
 axis_pairs <- tibble(
   axis_id_key = c("TA20980--CD2AP", "TaPin1--PKM"),
   interaction = c("TA20980-CD2AP", "TaPin1-PKM"),

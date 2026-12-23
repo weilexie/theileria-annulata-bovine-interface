@@ -182,7 +182,7 @@ nodes_all <- raw_nodes %>%
     display_label = pick_gene(gene_symbol, display_raw, pathogen_raw, node_id),
     module_key = coalesce(na_if(as.character(module_id), ""), module_label),
     module_name = module_name_of(module_id, module_label),
-    node_label = paste0(display_label, "  ·  ", module_name),
+    node_label = paste0(display_label, "  \u00b7  ", module_name),
     axis_keep = endpoint |
       display_label %in% retained_axis_genes |
       tidy_gene(gene_symbol) %in% retained_axis_genes |

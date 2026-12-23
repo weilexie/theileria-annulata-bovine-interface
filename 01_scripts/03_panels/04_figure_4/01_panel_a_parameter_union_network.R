@@ -180,7 +180,7 @@ for (ly in c("host", "pathogen")) {
   layout_nodes$y_rot[idx] <- cy + (layout_nodes$y_rot[idx] - cy) * s
 }
 
-# Mild horizontal scale-apart of species centroids; the single p104–MAPRE1
+# Mild horizontal scale-apart of species centroids; the single p104-MAPRE1
 # bridge stays a continuous link rather than a bipartite gap.
 host_idx <- layout_nodes$layer == "host"
 path_idx <- layout_nodes$layer == "pathogen"
@@ -357,11 +357,11 @@ bridge_specs <- edges %>%
     pathogen_node = if_else(source_layer == "pathogen", source, target),
     host_label = nodes$display_label[match(host_node, nodes$node_id)],
     pathogen_label = nodes$display_label[match(pathogen_node, nodes$node_id)],
-    bridge_label = "p104–MAPRE1"
+    bridge_label = "p104\u2013MAPRE1"
   )
 if (nrow(bridge_specs) != 1L) {
   warning(
-    "Expected a single persistent cross-layer edge (p104–MAPRE1); found ",
+    "Expected a single persistent cross-layer edge (p104-MAPRE1); found ",
     nrow(bridge_specs), "."
   )
   if (!nrow(bridge_specs)) {
@@ -372,7 +372,7 @@ if (nrow(bridge_specs) != 1L) {
       mutate(
         host_node = if_else(source_layer == "host", source, target),
         pathogen_node = if_else(source_layer == "pathogen", source, target),
-        bridge_label = "p104–MAPRE1"
+        bridge_label = "p104\u2013MAPRE1"
       )
   }
 }
@@ -441,8 +441,8 @@ network_labels <- bind_rows(
 if (any(grepl("TA_15795\\?|[\u4e00-\u9fff]", network_labels$label))) {
   stop("Labels still contain TA_15795? or Chinese.")
 }
-if (!any(network_labels$label == "p104–MAPRE1")) {
-  stop("p104–MAPRE1 must be force-labeled as the persistent cross-layer axis.")
+if (!any(network_labels$label == "p104\u2013MAPRE1")) {
+  stop("p104-MAPRE1 must be force-labeled as the persistent cross-layer axis.")
 }
 
 marker_legend <- tibble(
@@ -605,7 +605,7 @@ ggsave(
 cat(
   "Rendered Figure_4_panel_a_parameter_union_network: ", nrow(plot_nodes), " proteins; ",
   nrow(edge_plot), " edges; ", nrow(persistent_nodes) + nrow(core_nodes),
-  " persistent nodes (104/95 at >=50%); cross-layer persistent edge is p104–MAPRE1 only.\n",
+  " persistent nodes (104/95 at >=50%); cross-layer persistent edge is p104-MAPRE1 only.\n",
   "title_y=", round(title_y, 4),
   " host_x=", round(host_title_x, 4),
   " pathogen_x=", round(pathogen_title_x, 4),

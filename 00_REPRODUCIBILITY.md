@@ -13,6 +13,7 @@ Retrieved via the STRING v12 REST API (`https://string-db.org/api`; Szklarczyk e
 
 - *Bos taurus* (taxon 9913), combined score ≥700: retrieved 1 September 2026 (`02_processed_inputs/01_networks/01_host_string_network_700.tsv`).
 - *Theileria annulata* (taxon 5874), combined score ≥400: retrieved 2 September 2026 (`02_processed_inputs/01_networks/02_parasite_string_network_400.tsv`).
+- Functional protein descriptions for the 9,144 network nodes are cached in `02_processed_inputs/02_evidence/03_string_annotation_cache.tsv` (`node_id`, `annotation`, `species`). Ten host and seven parasite functional sets (`03_algorithm_tables/14_functional_module_membership.tsv`) are defined in `01_aligned_interface.R` by applying curated keyword rules to the STRING `annotation` descriptions (excluding sets with fewer than five proteins).
 
 ## Random seeds and locale collation
 

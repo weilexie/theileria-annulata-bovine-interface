@@ -422,11 +422,11 @@ path_sets <- split(module_membership$node_id[module_membership$layer == "pathoge
                    module_membership$module_id[module_membership$layer == "pathogen"])
 write_tsv(module_membership, file.path(out_dir, "24_network_module_membership.tsv"), na = "")
 
-# Predefined functional programs use cached STRING names/annotations and are
-# independent of the observed proximity P values.
+# Predefined functional programs apply curated keyword rules to cached STRING
+# functional protein descriptions (annotation) and are independent of the
+# observed proximity P values.
 annotated_nodes <- nodes %>% left_join(string_annotations, by = "node_id") %>%
-  mutate(text = str_to_lower(paste(coalesce(as.character(preferred_name), ""),
-                                   coalesce(as.character(annotation), ""))))
+  mutate(text = str_to_lower(coalesce(as.character(annotation), "")))
 host_patterns <- c(
   proteasome = "proteasome",
   ribosome_translation = "ribosomal|translation|elongation factor",
