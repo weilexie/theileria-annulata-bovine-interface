@@ -52,9 +52,9 @@ def main():
         "primary_layer": "accessible_annot=TRUE, pathogen network nodes",
         "selected_layer": "strict_member=TRUE within primary layer",
     }])
-    summary.to_csv(os.path.join(ALG, "26_parasite_local_convergence.tsv"), sep="\t", index=False)
+    summary.to_csv(os.path.join(ALG, "26_parasite_local_convergence.tsv"), sep="\t", index=False, lineterminator="\n")
     pd.DataFrame({"iteration": np.arange(1, N_PERM + 1), "null_statistic": null}).to_csv(
-        os.path.join(ALG, "27_parasite_local_convergence_null.tsv"), sep="\t", index=False
+        os.path.join(ALG, "27_parasite_local_convergence_null.tsv"), sep="\t", index=False, lineterminator="\n"
     )
     print(summary.to_string(index=False))
 
