@@ -1,6 +1,6 @@
 # Algorithm Output Tables Index
 
-This directory stores the 41 machine-readable output tables from the aligned cross-species integration, local parasite convergence, module proximity, prize-collecting Steiner forest (PCSF), and biological-axis consensus analyses.
+This directory stores the 41 tab-separated output tables from the aligned cross-species integration, local parasite convergence, module proximity, prize-collecting Steiner forest (PCSF), and biological-axis consensus analyses.
 
 | File | Size (bytes) | Rows |
 |---|---:|---:|
